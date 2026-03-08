@@ -1,0 +1,20 @@
+# Data files (keep local)
+data/daily/*.md
+data/predictions/*.md
+data/summaries/**/*.md
+
+# Configuration with sensitive data
+config/secrets.json
+
+# Logs
+logs/*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo

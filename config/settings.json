@@ -1,0 +1,20 @@
+{
+  "target": "TCL India",
+  "region": "India",
+  "product": "Consumer Electronics",
+  "dataSources": [
+    {"name": "web_search", "enabled": true},
+    {"name": "web_fetch", "enabled": true},
+    {"name": "manual_input", "enabled": true}
+  ],
+  "newsCategories": ["politics", "culture", "military", "economy", "technology", "trade"],
+  "predictionModel": "trend_analysis",
+  "adjustmentStrategy": "weighted_average",
+  "reportSchedule": {
+    "weekly": "Monday 09:00",
+    "monthly": "1st 09:00",
+    "annual": "January 1st 09:00"
+  },
+  "outputFormat": "markdown",
+  "language": "zh-CN"
+}
