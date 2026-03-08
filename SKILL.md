@@ -1,269 +1,289 @@
-# Market Predictor / 市场预测分析器
+# Market Predictor v2.0 / 市场预测分析器
 
-## Overview / 概述
-
-A time-series analysis and prediction skill for tracking parameter changes over time, analyzing news/data impact on products, and continuously refining predictions based on feedback.
-
-一个用于跟踪参数随时间变化、分析新闻/数据对产品影响、并基于反馈持续优化预测的时间序列分析预测技能。
-
-### Core Features / 核心功能
-
-1. **Daily Data Collection** - Collect daily news, data points, and status information
-2. **Impact Analysis** - Analyze how news/data affects product sales and marketing
-3. **Prediction & Adjustment** - Make predictions and adjust based on new data and gaps
-4. **Periodic Summaries** - Weekly, monthly, semi-annual, and annual analysis reports
-
-### 核心功能
-
-1. **每日数据收集** - 收集每日新闻、数据点和状态信息
-2. **影响分析** - 分析新闻/数据如何影响产品销售
-3. **预测与调整** - 进行预测并根据新数据和差距进行调整
-4. **周期总结** - 周/月/半年/年度分析报告
+**版本**: 2.0.0  
+**更新**: 2026-03-09  
+**核心**: 定性分析 + 自动数据抓取
 
 ---
 
-## Usage / 使用方法
+## 概述
 
-### Basic Usage / 基本使用
+自动化市场预测分析技能，特点：
+- ✅ **强化定性分析** - 新闻情感、政策影响、竞争态势、风险识别
+- ✅ **自动数据抓取** - web_search + web_fetch 获取实时新闻和数据
+- ✅ **弱化用户输入** - 用户只需触发，数据自动采集，预测自动校准
+
+---
+
+## 核心功能
+
+### 1. 自动数据收集
 
 ```bash
-# Initialize a new prediction track
-/market-predictor init --target "TCL India" --region "India" --product "Consumer Electronics"
-
-# Daily analysis (call this each day with new data)
-/market-predictor analyze --date "2026-03-09" --news "[news items]" --data "[data points]"
-
-# Adjust predictions based on actual outcomes
-/market-predictor adjust --date "2026-03-08" --actual "[actual results]" --predicted "[previous prediction]"
-
-# Generate periodic reports
-/market-predictor summary --period "weekly"|--period "monthly"|--period "semiannual"|--period "annual"
+# 每日自动执行
+./scripts/news_fetch.sh --region "India" --categories "politics,economy,culture,military"
 ```
+
+**自动抓取内容**:
+- 📰 新闻：政治、经济、文化、军事（web_search）
+- 💰 数据：汇率、股指、大宗商品价格（web_fetch）
+- 📊 竞争：竞品动态、市场份额（web_search）
+- 📈 历史：预测记录、实际结果（自动存储）
+
+### 2. 定性分析框架
+
+| 分析维度 | 说明 | 输出 |
+|---------|------|------|
+| **新闻情感** | 正面/负面/中性 | 情感得分 + 关键事件 |
+| **政策影响** | 关税、贸易、产业政策 | 影响程度 + 应对建议 |
+| **竞争态势** | 竞品活动、市场份额 | 竞争压力指数 |
+| **风险识别** | 汇率、地缘、供应链 | 风险等级 + 预警 |
+
+### 3. 预测与校准
+
+```
+每日流程:
+1. 自动抓取昨日新闻 → 分析影响
+2. 对比昨日预测 vs 实际 → 计算偏差
+3. 根据偏差调整模型权重 → 今日预测
+4. 输出预测报告 + 推荐措施
+```
+
+---
+
+## 使用方法
 
 ### 基本使用
 
 ```bash
-# 初始化新的预测跟踪
-/market-predictor init --target "TCL 印度" --region "印度" --product "消费电子产品"
+# 每日自动分析（推荐）
+./scripts/analyze.sh --auto
 
-# 每日分析（每天用新数据调用）
-/market-predictor analyze --date "2026-03-09" --news "[新闻内容]" --data "[数据点]"
-
-# 根据实际结果调整预测
-/market-predictor adjust --date "2026-03-08" --actual "[实际结果]" --predicted "[之前的预测]"
+# 手动指定日期
+./scripts/analyze.sh --date "2026-03-09" --region "India"
 
 # 生成周期报告
-/market-predictor summary --period "weekly"|--period "monthly"|--period "semiannual"|--period "annual"
+./scripts/report.sh --period weekly
+```
+
+### 定时任务
+
+```bash
+# 系统 crontab (已配置)
+0 10 * * * /path/to/market-predictor/scripts/analyze.sh --auto
 ```
 
 ---
 
-## File Structure / 文件结构
+## 文件结构
 
 ```
 market-predictor/
-├── SKILL.md                    # This file
+├── SKILL.md (本文件)
+├── README.md
 ├── scripts/
-│   ├── collect.sh              # Data collection script
-│   ├── analyze.py              # Analysis and prediction
-│   └── report.sh               # Report generation
+│   ├── analyze.sh (主分析脚本)
+│   ├── news_fetch.sh (新闻抓取)
+│   ├── qualitative_analysis.py (定性分析)
+│   └── report.sh (周期报告)
+├── references/
+│   ├── news_sources.md (新闻源)
+│   ├── analysis_frameworks.md (分析框架)
+│   └── historical_cases.md (历史案例)
 ├── data/
-│   ├── daily/                  # Daily data storage
-│   │   └── YYYY-MM-DD.md
-│   ├── predictions/            # Prediction records
-│   │   └── YYYY-MM-DD.md
-│   └── summaries/              # Periodic summaries
-│       ├── weekly/
-│       ├── monthly/
-│       ├── semiannual/
-│       └── annual/
+│   ├── daily/ (每日数据)
+│   ├── predictions/ (预测记录)
+│   └── prediction_history.csv (校准历史)
 └── config/
-    └── settings.json           # Configuration
+    └── settings.json
 ```
 
 ---
 
-## Data Format / 数据格式
+## 数据抓取配置
 
-### Daily Data Entry / 每日数据条目
+### 新闻源（自动选择）
+
+| 类别 | 推荐来源 | 抓取频率 |
+|------|---------|---------|
+| 政治 | Reuters, Economic Times | 每日 3 次 |
+| 经济 | Bloomberg, RBI | 每日 6 次 |
+| 文化 | Local news, Social media | 每日 1 次 |
+| 军事 | Defense news | 每日 1 次 |
+
+### 关键数据指标
+
+| 指标 | 来源 | 更新频率 |
+|------|------|---------|
+| USD/INR | XE.com, RBI | 实时 |
+| 面板价格 | PanelLook | 每日 |
+| 消费者信心 | CMIE | 每周 |
+| 竞品股价 | Yahoo Finance | 实时 |
+
+---
+
+## 定性分析框架
+
+### 新闻情感分析
+
+```python
+# 情感得分计算
+sentiment_score = (positive_count - negative_count) / total_count
+# 范围：-1 (极负面) 到 +1 (极正面)
+
+# 影响权重
+impact_weight = relevance_level * source_credibility
+# relevance: high=1.0, medium=0.5, low=0.2
+# credibility: 权威=1.0, 一般=0.6
+```
+
+### 政策影响评估
+
+| 政策类型 | 影响周期 | 影响程度 | 应对建议 |
+|---------|---------|---------|---------|
+| 关税调整 | 中期 (1-3 月) | 高 | 本地化生产 |
+| 贸易限制 | 长期 (3-12 月) | 高 | 供应链多元化 |
+| 产业补贴 | 中期 (1-6 月) | 中 | 申请补贴 |
+| 外汇管制 | 短期 (1-4 周) | 中 | 对冲汇率风险 |
+
+### 竞争态势分析
+
+```
+竞争压力指数 = (竞品活动频率 × 0.4) + (市场份额变化 × 0.3) + (价格战强度 × 0.3)
+
+压力等级:
+- 0.0-0.3: 低压力 ✅
+- 0.3-0.6: 中压力 ⚠️
+- 0.6-1.0: 高压力 🔴
+```
+
+### 风险识别矩阵
+
+| 风险类型 | 概率 | 影响 | 风险等级 | 应对措施 |
+|---------|------|------|---------|---------|
+| 汇率波动 | 高 | 中 | 🔴 高 | 外汇对冲 |
+| 政策变化 | 中 | 高 | 🔴 高 | 政策监测 |
+| 供应链中断 | 低 | 高 | 🟡 中 | 安全库存 |
+| 竞争加剧 | 高 | 中 | 🟡 中 | 差异化策略 |
+
+---
+
+## 预测校准机制
+
+### 偏差计算
+
+```python
+# 预测偏差
+bias = (actual_value - predicted_value) / predicted_value
+
+# 累计偏差（过去 7 天平均）
+cumulative_bias = sum(bias_last_7_days) / 7
+
+# 调整系数
+adjustment_factor = 1 - cumulative_bias
+```
+
+### 权重调整
+
+| 预测因子 | 初始权重 | 调整规则 |
+|---------|---------|---------|
+| 新闻情感 | 0.25 | 根据预测准确度±0.05 |
+| 历史趋势 | 0.25 | 根据预测准确度±0.05 |
+| 季节因素 | 0.20 | 固定 |
+| 竞争态势 | 0.15 | 根据预测准确度±0.03 |
+| 宏观经济 | 0.15 | 根据预测准确度±0.03 |
+
+### 预测历史存储
+
+```csv
+date,predicted_change,actual_change,bias,confidence,notes
+2026-03-08,+8%,+6%,-25%,0.70,Overestimated festival impact
+2026-03-07,+5%,+7%,+40%,0.65,Underestimated demand
+```
+
+---
+
+## 输出格式
+
+### 每日预测报告
 
 ```markdown
-# Daily Data: YYYY-MM-DD
+# 🇮🇳 印度市场预测 - 2026-03-09
 
-## News
-- [Category] News title and summary
-  - Source: [news source]
-  - Sentiment: positive/negative/neutral
-  - Relevance: high/medium/low
+## 📊 关键指标
+- USD/INR: 83.2 (-0.5%)
+- 新闻情感得分：+0.32 (正面)
+- 竞争压力指数：0.45 (中等)
+- 风险等级：🟡 中等
 
-## Data Points
-- Metric 1: value (change from previous)
-- Metric 2: value (change from previous)
+## 📈 销售预测
+| 产品 | 预测变化 | 置信度 | 关键驱动因素 |
+|------|---------|--------|-------------|
+| TV | +10% | 75% | 胡里节需求 |
+| Mobile | +5% | 65% | 中端机型 |
+| AC | +15% | 80% | 天气转热 |
 
-## Analysis
-- Key events affecting target
-- Market sentiment
-- Competitive landscape changes
+## 💡 推荐措施
+1. 立即：检查胡里节库存
+2. 短期：增加数字营销投入
+3. 中期：评估本地化生产
 
-## Prediction
-- Expected impact on sales: X%
-- Recommended actions: [list]
-- Confidence level: high/medium/low
-
-## Actual Outcome (filled later)
-- Actual sales impact: X%
-- Prediction accuracy: X%
-- Gap analysis: [what was missed]
+## 📝 昨日校准
+- 预测：+8% | 实际：+6% | 偏差：-25%
+- 原因：高估节日影响
+- 调整：降低节日权重 0.05
 ```
 
 ---
 
-## Commands / 命令
-
-| Command | Description |
-|---------|-------------|
-| `init` | Initialize a new prediction track |
-| `collect` | Collect daily news and data |
-| `analyze` | Analyze data and make predictions |
-| `adjust` | Adjust predictions based on actual outcomes |
-| `summary` | Generate periodic summary reports |
-| `export` | Export data in various formats |
-
----
-
-## Configuration / 配置
+## 配置示例
 
 ### settings.json
 
 ```json
 {
-  "target": "TCL India",
   "region": "India",
-  "product": "Consumer Electronics",
-  "dataSources": [
-    {"name": "news_api", "enabled": true},
-    {"name": "web_search", "enabled": true},
-    {"name": "manual_input", "enabled": true}
-  ],
-  "predictionModel": "trend_analysis",
-  "adjustmentStrategy": "weighted_average",
-  "reportSchedule": {
-    "weekly": "Monday 09:00",
-    "monthly": "1st 09:00",
-    "annual": "January 1st 09:00"
+  "product": "TCL Consumer Electronics",
+  "autoFetch": {
+    "enabled": true,
+    "newsSources": ["Reuters", "Economic Times", "Bloomberg"],
+    "dataPoints": ["USD/INR", "panel_price", "consumer_confidence"],
+    "fetchTime": "09:00"
+  },
+  "qualitativeAnalysis": {
+    "sentimentAnalysis": true,
+    "policyImpact": true,
+    "competitiveAnalysis": true,
+    "riskIdentification": true
+  },
+  "prediction": {
+    "calibrationEnabled": true,
+    "calibrationPeriod": 7,
+    "adjustmentThreshold": 0.05
   }
 }
 ```
 
 ---
 
-## Integration / 集成
+## 最佳实践
 
-### With Cron Jobs / 与定时任务集成
-
-```yaml
-# Daily analysis at 10:00
-- schedule: "0 10 * * *"
-  command: "/market-predictor analyze --auto"
-
-# Weekly summary every Monday
-- schedule: "0 9 * * 1"
-  command: "/market-predictor summary --period weekly"
-
-# Monthly summary on 1st of each month
-- schedule: "0 9 1 * *"
-  command: "/market-predictor summary --period monthly"
-```
+1. **数据抓取** - 每日 9:00 自动执行，避免高峰期
+2. **定性分析** - 重点关注高影响事件（权重>0.7）
+3. **预测校准** - 每周回顾，调整因子不超过±0.10
+4. **风险控制** - 红色风险立即上报，黄色风险持续监测
 
 ---
 
-## Example Workflow / 示例工作流
+## 相关文档
 
-### Day 1: Initialize
-```
-/market-predictor init --target "TCL India" --region "India"
-```
-
-### Day 2-N: Daily Analysis
-```
-# Collect news
-/market-predictor collect --date "2026-03-09" --region "India"
-
-# Analyze and predict
-/market-predictor analyze --date "2026-03-09"
-
-# Output includes:
-# - News summary
-# - Impact analysis
-# - Sales prediction
-# - Recommended actions
-```
-
-### Day N+1: Adjust Based on Actual
-```
-/market-predictor adjust --date "2026-03-08" --actual "sales increased 5%"
-```
-
-### End of Week: Summary
-```
-/market-predictor summary --period weekly
-```
+- **详细分析框架**: `references/analysis_frameworks.md`
+- **新闻源列表**: `references/news_sources.md`
+- **历史案例**: `references/historical_cases.md`
+- **使用说明**: `README.md`
 
 ---
 
-## API Reference / API 参考
-
-### Collect News / 收集新闻
-
-```bash
-/market-predictor collect \
-  --region "India" \
-  --categories "politics,culture,military,economy" \
-  --sources "auto" \
-  --date "YYYY-MM-DD"
-```
-
-### Analyze Impact / 分析影响
-
-```bash
-/market-predictor analyze \
-  --date "YYYY-MM-DD" \
-  --product "TCL electronics" \
-  --market "India" \
-  --output-format "markdown"
-```
-
-### Adjust Prediction / 调整预测
-
-```bash
-/market-predictor adjust \
-  --date "YYYY-MM-DD" \
-  --predicted "sales +10%" \
-  --actual "sales +7%" \
-  --reason "competitor promotion"
-```
-
----
-
-## Best Practices / 最佳实践
-
-1. **Consistent Data Collection** - Collect data at the same time each day
-2. **Document Assumptions** - Always note what assumptions predictions are based on
-3. **Track Accuracy** - Regularly measure prediction accuracy
-4. **Adjust Strategy** - Update prediction model based on performance
-5. **Long-term View** - Don't overreact to daily fluctuations
-
----
-
-## Version / 版本
-
-- **Version**: 1.0.0
-- **Author**: 黑猫 (for 宋跃 & 施玉)
-- **Created**: 2026-03-09
-- **GitHub**: https://github.com/GIS-blackCaat/market-predictor
-
----
-
-## License / 许可证
-
-MIT License
+**Version**: 2.0.0  
+**Author**: 黑猫 🐈‍⬛  
+**GitHub**: https://github.com/GIS-blackCaat/market-predictor
