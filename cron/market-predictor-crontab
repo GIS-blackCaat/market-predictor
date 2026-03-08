@@ -1,0 +1,20 @@
+# Market Predictor Cron Jobs
+# 市场预测分析定时任务配置
+# 
+# 安装方法: cat /root/.openclaw/workspace/cron-jobs/market-predictor-crontab | crontab -
+# 查看配置：crontab -l
+# 编辑配置：crontab -e
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TZ=Asia/Shanghai
+
+# ============================================
+# 考研英语长难句学习 - 每天 8:45
+# ============================================
+45 8 * * * /root/.openclaw/workspace/cron-jobs/run-english-sentence.sh >> /root/.openclaw/workspace/cron-jobs/logs/english-sentence.log 2>&1
+
+# ============================================
+# 印度市场预测分析 (TCL) - 每天 10:00
+# ============================================
+0 10 * * * /root/.openclaw/workspace/cron-jobs/run-india-market.sh >> /root/.openclaw/workspace/cron-jobs/logs/india-market.log 2>&1
